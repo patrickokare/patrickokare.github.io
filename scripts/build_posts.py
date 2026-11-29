@@ -34,12 +34,13 @@ def fetch_posts():
         if not (title and link and pub):
             continue
         body = item.findtext("c:encoded", namespaces=ns) or item.findtext("description") or ""
-        m = re.search(r'<img[^>]+src="([^"]+)"', body)
+        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', body) if "/_/stat" not in u]
+        m = imgs[0] if imgs else None
         posts.append({
             "title": title,
             "url": link,
             "date": parsedate_to_datetime(pub).date().isoformat(),
-            "image": m.group(1) if m else "",
+            "image": m or "",
         })
     return posts
 
@@ -76,21 +77,23 @@ def render_cards(posts):
 
 def main():
     pj = ROOT / "posts.json"
-    posts = json.loads(pj.read_text())
+    posts = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else []
     if "--render" not in sys.argv:
         try:
             fresh = fetch_posts()
             if fresh:
                 posts = sorted(fresh, key=lambda p: p["date"], reverse=True)
-                pj.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n")
+                pj.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         except Exception as e:  # keep the last good list
-            print(f"warning: feed fetch failed, keeping posts.json ({e})")
+            print(f"::warning::Medium feed fetch failed, keeping posts.json ({e})")
     idx = ROOT / "index.html"
-    src = idx.read_text()
+    src = idx.read_text(encoding="utf-8")
+    if START not in src or END not in src or src.index(START) > src.index(END):
+        sys.exit("POSTS markers missing or out of order in index.html")
     a, b = src.index(START) + len(START), src.index(END)
     new = src[:a] + "\n" + render_cards(posts) + "\n      " + src[b:]
     if new != src:
-        idx.write_text(new)
+        idx.write_text(new, encoding="utf-8")
         print("index.html updated")
     else:
         print("no changes")
