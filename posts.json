@@ -1,5 +1,11 @@
 [
   {
+    "title": "Lakehouse Chronicles: Delta Lake Architecture and Schema Evolution",
+    "url": "https://karetech.medium.com/lakehouse-chronicles-delta-lake-architecture-and-schema-evolution-e22f2e23245c",
+    "date": "2026-12-18",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*zyMXh1YwbKCYXBSPGrZipA.png"
+  },
+  {
     "title": "Lakehouse Chronicles: Apache Iceberg and the Open Lakehouse",
     "url": "https://karetech.medium.com/lakehouse-chronicles-apache-iceberg-and-the-open-lakehouse-02e3ba51f652",
     "date": "2026-11-25",
@@ -52,11 +58,5 @@
     "url": "https://medium.com/towards-data-engineering/enterprise-edition-ai-agents-are-already-running-your-data-pipeline-d1fad3b15d8a",
     "date": "2026-05-11",
     "image": "https://cdn-images-1.medium.com/max/1400/1*M3aRB_DdXJqQSSWoIizgyA.jpeg"
-  },
-  {
-    "title": "Data Visualization: The Semantic Layer | Electric Vehicles Case Study.",
-    "url": "https://medium.com/towards-data-engineering/data-visualization-the-semantic-layer-electric-vehicles-case-study-21581d6ae63c",
-    "date": "2026-05-11",
-    "image": "https://cdn-images-1.medium.com/max/1024/1*ZvOjik43Gh-MZ1nQ2PJoPw.jpeg"
   }
 ]
